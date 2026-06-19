@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llmwall"
+version = "0.1.0"
+description = "Real-time prompt injection detection guardrail for LLM applications. Runs 100% locally."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Karim Zounouti" }]
+keywords = [
+    "llm",
+    "prompt-injection",
+    "security",
+    "guardrail",
+    "ai-security",
+    "jailbreak",
+    "llmsecops",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Stage 2: local semantic detection via sentence-transformers embeddings.
+embeddings = [
+    "sentence-transformers>=2.2.0",
+    "numpy>=1.21",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+llmwall = "llmwall.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/karim/llmwall"
+Repository = "https://github.com/karim/llmwall"
+Issues = "https://github.com/karim/llmwall/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llmwall"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
